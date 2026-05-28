@@ -1,0 +1,5 @@
+riskvenv/
+__pycache__/
+*.pyc
+.env
+*.db
