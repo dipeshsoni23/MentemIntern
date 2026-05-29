@@ -116,7 +116,7 @@ def update_risk_status(db:Session, risk_id: int, new_status: str, current_user: 
     
     
     if new_status not in all_status:
-        raise HTTPException(status_code=400,detail=f"Invalid status:'{new_status}'. "f"Valid satutuses are:{all_status} ")
+        raise HTTPException(status_code=400,detail=f"Invalid status:'{new_status}'."f"Valid satutuses are:{all_status}")
     
     #get current status of the risk
     current_status= risk.status
@@ -131,7 +131,7 @@ def update_risk_status(db:Session, risk_id: int, new_status: str, current_user: 
     
     #check if user role is allowed for this transition 
 
-    transition_key=f"{current_status}-{new_status} "
+    transition_key=f"{current_status}-{new_status}"
     allowed_roles=Transition_Roles.get(transition_key,[])
 
     if current_user["role"] not in allowed_roles:

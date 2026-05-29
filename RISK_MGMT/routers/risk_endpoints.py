@@ -51,6 +51,22 @@ def get_my_risks_api(
     all_roles(current_user)
     return get_my_risks(db, current_user)
 
+#search 
+@router.get("/search", response_model=List[RiskResponse])
+def search_risks_api(
+    title      : Optional[str] = None,
+    status     : Optional[str] = None,
+    priority   : Optional[str] = None,
+    assigned_to: Optional[int] = None,
+    skip       : int = 0,
+    limit      : int = 10,
+    db         : Session = Depends(get_db),
+    current_user: dict = Depends(get_current_user)
+):
+    all_roles(current_user)
+    return search_risks(db, title, status, priority, assigned_to, skip, limit)
+
+
 
 # Get single risk by ID
 @router.get("/{risk_id}", response_model=RiskResponse)
@@ -107,17 +123,3 @@ def assign_risk_api(
 ):
     return assign_risk(db, risk_id, data.user_id, current_user)
 
-
-@router.get("/search", response_model=List[RiskResponse])
-def search_risks_api(
-    title      : Optional[str] = None,
-    status     : Optional[str] = None,
-    priority   : Optional[str] = None,
-    assigned_to: Optional[int] = None,
-    skip       : int = 0,
-    limit      : int = 10,
-    db         : Session = Depends(get_db),
-    current_user: dict = Depends(get_current_user)
-):
-    all_roles(current_user)
-    return search_risks(db, title, status, priority, assigned_to, skip, limit)

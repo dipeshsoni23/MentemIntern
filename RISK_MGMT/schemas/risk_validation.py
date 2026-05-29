@@ -9,7 +9,7 @@ class RiskCreate(BaseModel):
     priority    : Optional[str] = "Medium"
     status      : Optional[str] = "Open"
     category    : Optional[str] = "Other"
-    assigned_to : Optional[str] = None
+    assigned_to : Optional[int] = None
     created_by  : str
     due_date    : Optional[datetime] = None
 
@@ -22,7 +22,7 @@ class RiskUpdate(BaseModel):
     priority    : Optional[str] = None
     status      : Optional[str] = None
     category    : Optional[str] = None
-    assigned_to : Optional[str] = None
+    assigned_to : Optional[int] = None
     due_date    : Optional[datetime] = None
     
 
@@ -34,7 +34,7 @@ class RiskResponse(BaseModel):
     priority    : Optional[str]
     status      : Optional[str]
     category    : Optional[str]
-    assigned_to : Optional[str]
+    assigned_to : Optional[int]
     created_by  : str
     due_date    : Optional[datetime]
     created_at  : datetime

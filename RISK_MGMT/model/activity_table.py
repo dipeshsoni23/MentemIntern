@@ -8,7 +8,7 @@ class ActivityLog(Base):
     __tablename__ = "activity_logs"
 
     id         = Column(Integer, primary_key=True, index=True)
-    risk_id    = Column(Integer, ForeignKey("risks.id"), nullable=False)
+    risk_id = Column(Integer, ForeignKey("risks.id", ondelete="CASCADE"), nullable=False)
     user_id    = Column(Integer, ForeignKey("users.id"), nullable=False)
     action     = Column(Text, nullable=False)
     created_at = Column(DateTime, default=datetime.now)

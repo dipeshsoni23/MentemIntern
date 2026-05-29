@@ -16,4 +16,7 @@ class User(Base):
     role     = Column(String(50), nullable=False, default="Employee")
 
     
-    risks    = relationship("Risk", back_populates="assignee")
+    # Relationships
+    risks         = relationship("Risk", back_populates="assignee")
+    comments      = relationship("Comment", back_populates="user")     
+    activity_logs = relationship("ActivityLog", back_populates="user")

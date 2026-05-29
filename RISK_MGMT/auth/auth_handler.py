@@ -34,7 +34,7 @@ def create_token(data:dict):
 #Token verify
 def verify_token(token: str):
     try:
-        payload = jwt.decode(token,Secret_key,algorithm=[Algorithm])
+        payload = jwt.decode(token,Secret_key,algorithms=[Algorithm])
         return payload
     except:
         return None
